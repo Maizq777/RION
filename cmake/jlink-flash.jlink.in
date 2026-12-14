@@ -1,0 +1,11 @@
+ExitOnError 1
+Device @JLINK_DEVICE@
+SelectInterface SWD
+Speed @JLINK_SPEED@
+Connect
+Reset
+Halt
+LoadFile @PROJECT_NAME@.elf
+Reset
+Go
+Exit

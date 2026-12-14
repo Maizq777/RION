@@ -1,0 +1,11 @@
+ExitOnError 1
+Device STM32F103C8
+SelectInterface SWD
+Speed 4000
+Connect
+Reset
+Halt
+LoadFile RION.elf
+Reset
+Go
+Exit
