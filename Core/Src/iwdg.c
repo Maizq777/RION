@@ -51,5 +51,8 @@ void MX_IWDG_Init(void)
 }
 
 /* USER CODE BEGIN 1 */
-
+bool bsp_iwdg_refresh(void)
+{
+  return HAL_IWDG_Refresh(&hiwdg) == HAL_OK;
+}
 /* USER CODE END 1 */

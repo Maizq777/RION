@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"D:/code/RION/build/Debug/cmake_install.cmake",
-		"D:/code/RION/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

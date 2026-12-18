@@ -24,7 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "pusher.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -91,7 +91,7 @@ int main(void)
   MX_CAN_Init();
   MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
-
+  pusher_init(HAL_GetTick());
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,6 +101,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    pusher_loop(HAL_GetTick());
   }
   /* USER CODE END 3 */
 }
@@ -158,6 +159,8 @@ void Error_Handler(void)
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
+  GPIOA->BSRR = (uint32_t)(GPIO_PIN_1 | GPIO_PIN_2) << 16;
+  GPIOB->BSRR = (uint32_t)GPIO_PIN_6 << 16;
   while (1)
   {
   }

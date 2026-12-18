@@ -44,12 +44,22 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user sources here
+    Core/APP/pusher.c
+    Core/Modules/led.c
+    Core/Modules/motor.c
+    Core/Modules/protocol.c
+    Core/Modules/watchdog.c
+    Core/Modules/can_comm.c
+    Core/BSP/board.c
+    Core/BSP/can_bus.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user defined include paths
+    Core
+    Core/APP
+    Core/Modules
+    Core/BSP
 )
 
 # Add project symbols (macros)

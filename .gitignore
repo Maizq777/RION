@@ -1,0 +1,3 @@
+# CMake / Ninja build trees
+/build/
+/cmake-build-*/

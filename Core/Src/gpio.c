@@ -84,5 +84,11 @@ void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 2 */
+void gpio_set(const Gpio *gpio, bool on)
+{
+  bool high = (on == gpio->active_high);
 
+  HAL_GPIO_WritePin(gpio->port, gpio->pin,
+                    high ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
 /* USER CODE END 2 */
